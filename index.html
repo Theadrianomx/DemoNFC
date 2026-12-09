@@ -32,11 +32,12 @@
     padding:24px 16px;background:#101613;color:#12211c}
   .card{width:100%;max-width:400px;border-radius:22px;overflow:hidden;background:#fff;
     box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .hero{height:170px;background-size:cover;background-position:center;position:relative;
-    background:linear-gradient(140deg,#7a1f1f 0%,#b3541e 55%,#d9a441 100%)}
-  .hero.andes{background:linear-gradient(140deg,#16283f 0%,#274b73 55%,#c99a2e 130%)}
-  .hero.oceano{background:linear-gradient(140deg,#07332f 0%,#0e7a5f 55%,#3aa6a0 120%)}
-  .hero.noche{background:linear-gradient(140deg,#101613 0%,#2b2417 55%,#8a6a1f 130%)}
+  .hero{height:170px;position:relative;
+    background-image:linear-gradient(140deg,#7a1f1f 0%,#b3541e 55%,#d9a441 100%);
+    background-size:cover;background-position:center center;background-repeat:no-repeat}
+  .hero.andes{background-image:linear-gradient(140deg,#16283f 0%,#274b73 55%,#c99a2e 130%)}
+  .hero.oceano{background-image:linear-gradient(140deg,#07332f 0%,#0e7a5f 55%,#3aa6a0 120%)}
+  .hero.noche{background-image:linear-gradient(140deg,#101613 0%,#2b2417 55%,#8a6a1f 130%)}
   .hero::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(4,18,13,.08),rgba(4,18,13,.52))}
   .avatar{width:84px;height:84px;border-radius:50%;margin:-42px auto 0;position:relative;z-index:2;
@@ -227,7 +228,7 @@
   document.title = (data.n || "Mi tarjeta") + " — Tarjeta de contacto";
 
   var hero = $("hero");
-  if(data.img){ hero.style.backgroundImage = "url('" + data.img + "')"; hero.className = "hero"; }
+  if(data.img){ hero.style.backgroundImage = "url('" + data.img + "')"; hero.style.backgroundSize = "cover"; hero.style.backgroundPosition = "center center"; hero.style.backgroundRepeat = "no-repeat"; hero.className = "hero"; }
   else if(data.th && data.th !== "custom"){ hero.className = "hero " + data.th; }
 
   $("avatar").textContent = initials(data.n || "Tu nombre");
